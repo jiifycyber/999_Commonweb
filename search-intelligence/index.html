@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>999 Commonweb | Search Intelligence</title>
+<script>
+if (new URLSearchParams(location.search).get('embedded') === '1') {
+  document.documentElement.classList.add('commonweb-embedded');
+}
+</script>
+<style>
+/* commonweb-embedded-pane */
+.commonweb-embedded .shell{display:block}
+.commonweb-embedded nav{display:none}
+.commonweb-embedded main{max-width:none}
+
+/* commonweb-reference-workspace */
+.commonweb-embedded main{padding:13px 14px 16px 16px}
+.commonweb-embedded #layout:not(.editor-closed){
+  grid-template-columns:minmax(0,40fr) minmax(0,60fr);gap:13px
+}
+.commonweb-embedded .editor-head h2{letter-spacing:.055em;text-transform:uppercase}
+.commonweb-embedded .negative label{color:#ead6ff}
+.commonweb-embedded .negative input{border-color:#bd71f8;box-shadow:0 0 10px #772ded55}
+.commonweb-embedded .discovery th{background:#153b69}
+.commonweb-embedded .result-actions{margin-top:8px}
+.commonweb-embedded .actions{justify-content:space-between}
+@media(max-width:720px){
+  .commonweb-embedded #layout:not(.editor-closed){grid-template-columns:1fr}
+}
+</style>
+<style>
+:root{color-scheme:dark;--ink:#f3f5ff;--muted:#b3c5e0;--cyan:#77f6ff;--blue:#457cc2;--violet:#b88cff;--gold:#ffe19a}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 38% 12%,#112d56 0,transparent 46%),#060e24;font:15px system-ui,sans-serif}
+a{color:var(--violet);overflow-wrap:anywhere}button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:#102748;border:1px solid var(--blue);padding:9px 13px;border-radius:9px}button:hover,button:focus-visible{border-color:var(--cyan)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.shell{display:grid;grid-template-columns:190px minmax(0,1fr);min-height:100vh}
+nav{display:flex;flex-direction:column;gap:8px;padding:20px 12px;border-right:1px solid #24476e;background:#07142a}
+.brand{color:white;text-align:center;font-weight:800;letter-spacing:.09em;margin:0 0 24px}.brand strong{display:block;font-size:46px;color:var(--cyan);text-shadow:0 0 18px #11d7ff8c}
+nav a{display:block;padding:11px 12px;color:white;text-decoration:none;border-radius:10px}nav a[aria-current]{background:linear-gradient(105deg,#007eae,#5220db);border:1px solid #58a8fb}
+.system{margin-top:auto;padding:12px;border:1px solid #3974ad;border-radius:12px;color:var(--cyan)}.system small{display:block;margin-top:5px}
+main{min-width:0;padding:18px 20px}
+#layout{display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);gap:16px;align-items:start}#layout.editor-closed{grid-template-columns:minmax(0,1fr)}
+#layout.editor-closed>section{max-width:900px}
+.eyebrow,h2,.count{color:var(--cyan)}.eyebrow{font-size:.8rem;font-weight:750;letter-spacing:.14em}h1{margin:5px 0 18px;font-size:clamp(1.5rem,2.2vw,2rem)}h2{font-size:1rem;margin:0}
+.search-box,article,.discovery{background:linear-gradient(135deg,#102849,#091832);border:1px solid #386ba4;border-radius:13px;padding:14px}
+.search-box input{margin:9px 0 0;width:100%}input,textarea,select{background:#0a2042;border:1px solid #4985c5;border-radius:9px;padding:8px 10px;min-width:0}textarea{resize:vertical}
+.search-box .toolbar,.result-toolbar,.editor-head,.actions,.result-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.search-box .toolbar{margin-top:10px}.result-toolbar{justify-content:space-between;margin:13px 1px}
+.count{font-weight:750}.primary{border-color:#5ceaff;background:#103d61;box-shadow:0 0 12px #2bdcff40}
+article{margin:9px 0}article.active{border-color:#58efff;box-shadow:0 0 15px #19cfee55}article h2{margin-bottom:4px}article p{margin:7px 0;overflow-wrap:anywhere}.result-actions a,.link-button{color:var(--gold);font-weight:700;text-decoration:none}.link-button{background:none;border-color:transparent;padding-left:0}
+aside{min-width:0;border:1px solid transparent;border-radius:15px;background:linear-gradient(#081630,#081630) padding-box,linear-gradient(125deg,#70faff,#6579fd,#bf54ff) border-box;box-shadow:0 0 22px #36baff22}
+.editor-head{justify-content:space-between;padding:12px 16px;border-bottom:1px solid #24365d}.editor-head button{padding:4px 9px}.editor-body{padding:14px}
+.notice{margin:0 0 11px;padding:9px 11px;border:1px solid #9c58e4;border-radius:9px;background:linear-gradient(90deg,#252052,#311364)}
+.field{display:grid;grid-template-columns:minmax(116px,25%) minmax(0,1fr);align-items:center;gap:8px;margin:8px 0}.field :is(input,textarea){width:100%}.negative input{border-color:#ad6aeb}.field label{font-weight:650}.helper{display:block;margin:3px 0 12px;color:var(--muted)}.discovery{margin-top:12px}.table-scroll{overflow-x:auto}.discovery table{width:100%;border-collapse:collapse;margin-top:10px;white-space:nowrap;font-size:.85rem}.discovery td,.discovery th{padding:7px 8px;text-align:left;border-bottom:1px solid #27486d}.discovery th{background:#15335b}
+.actions{margin-top:14px}small,#saveStatus{color:var(--muted)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}
+@media(max-width:1100px){.shell{grid-template-columns:145px minmax(0,1fr)}main{padding:12px}.field{grid-template-columns:1fr;gap:4px}}
+@media(max-width:810px){.shell,#layout{grid-template-columns:1fr}nav{flex-direction:row;align-items:center;flex-wrap:wrap;border-right:0;border-bottom:1px solid #24476e}.brand{margin:0 8px 0 0}.brand strong{font-size:24px}.system{margin:0 0 0 auto}.system small{display:none}aside{scroll-margin-top:10px}}
+/* Commonweb reference layout */
+:root{--cyan:#75f6ff;--violet:#c59aff;--gold:#ffe29a}
+body{background:radial-gradient(ellipse at 34% 15%,#10284f 0,transparent 48%),#060d22}
+nav{background:linear-gradient(180deg,#081630,#060e23)}
+nav a[aria-current]{background:linear-gradient(100deg,#008ad0,#5924e6);box-shadow:0 0 16px #3c71ff66}
+.search-box,article,.discovery{background:linear-gradient(135deg,#102a50,#081731)}
+.search-box input{border-color:#3e82d5}
+#query{background:linear-gradient(110deg,#09376c,#131c60)}
+article.active{box-shadow:0 0 14px #28e8ff70}
+aside{background:linear-gradient(#07142f,#07142f) padding-box,linear-gradient(125deg,#6ffbff,#637bff,#c055ff) border-box}
+.editor-head h2{text-transform:uppercase;letter-spacing:.06em}
+.notice{background:linear-gradient(100deg,#25205b,#411677)}
+.negative label{color:#e3caff}.negative input{border-color:#b468ef;box-shadow:0 0 9px #a74cf84d}
+.discovery th{background:#143968}
+.discovery tbody tr:nth-child(even){background:#122749}
+@media(min-width:1101px){
+  .shell{grid-template-columns:clamp(175px,14.7vw,225px) minmax(0,1fr)}
+  #layout:not(.editor-closed){grid-template-columns:minmax(0,40fr) minmax(0,60fr)}
+}
+</style>
+<div class="shell">
+<nav aria-label="Commonweb navigation">
+<div class="brand"><strong>999</strong>COMMONWEB</div>
+<a href="/999_Commonweb/">Dashboard</a>
+<a href="/999_Commonweb/search-intelligence/" aria-current="page">Search Intelligence</a>
+<div class="system">System status<small>● Local Commonweb index</small></div>
+</nav>
+<main><div id="layout" class="editor-closed"><section>
+<header><span class="eyebrow">COMMONWEB INTELLIGENCE / LIVE SEARCH</span><h1>Search Intelligence</h1></header>
+<form id="search" class="search-box"><h2>Search the Commonweb index</h2>
+<label class="sr-only" for="query">Search the Commonweb index</label><input id="query" placeholder="Search indexed pages" required maxlength="300">
+<label class="sr-only" for="domain">Filter by domain</label><input id="domain" placeholder="Filter results by domain (optional)" maxlength="253">
+<div class="toolbar"><button class="primary">Search</button><label><input id="includeHidden" type="checkbox"> Include hidden</label></div></form>
+<div class="result-toolbar"><span id="status" class="count" role="status"></span>
+<label>Sort <select id="sort"><option value="relevance">Relevance</option><option value="newest">Newest indexed</option></select></label></div><div id="results"></div></section>
+<aside id="editor" hidden aria-labelledby="editor-title"><header class="editor-head">
+<h2 id="editor-title">999 Digital Core / Editor</h2><button type="button" id="close" aria-label="Close editor">×</button></header>
+<form id="metadata" class="editor-body"><p class="notice">Control how pages are discovered with positive and negative keywords.</p>
+<div class="field"><label for="pageUrl">Indexed page URL</label><input id="pageUrl" readonly></div>
+<div class="field"><label for="title">Search result title</label><input id="title" name="title" maxlength="1000"></div>
+<div class="field"><label for="description">Search description</label><textarea id="description" name="description" rows="2" maxlength="2000"></textarea></div>
+<div class="field"><label for="category">Category</label><input id="category" name="category" maxlength="200"></div>
+<div class="field"><label for="keywords">Keywords</label><textarea id="keywords" name="keywords" rows="2" maxlength="1000"></textarea></div>
+<div class="field negative"><label for="negative_keywords">Negative keywords</label><input id="negative_keywords" name="negative_keywords" maxlength="1000"></div>
+<small class="helper">Separate phrases with commas. Negative keywords suppress matching queries.</small>
+<section class="discovery"><h2>Search Discovery</h2><small>Activity recorded by this local search page.</small>
+<div class="table-scroll"><table><thead><tr><th>Query</th><th>Impressions</th><th>Clicks</th><th>Avg position</th><th>CTR</th><th>Last seen</th></tr></thead><tbody id="discoveryRows"></tbody></table></div></section>
+<div class="actions"><button type="button" id="load">Load page</button><button class="primary">Save changes</button><button type="button" id="hide">Hide result</button><button type="button" id="restore">Restore</button><button type="button" id="reindex">Reindex</button></div>
+<p id="saveStatus" role="status"></p></form></aside></div></main></div>
+<script>
+const byId = id => document.getElementById(id);
+const fields = ['title','description','category','keywords','negative_keywords'];
+const form = byId('metadata');
+let selected, activeQuery = '', searchRun = 0;
+const headers = {'Content-Type':'application/json','X-Commonweb-Editor':'local'};
+async function request(path, options) {
+  throw new Error("Live Commonweb backend is not connected.");
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || 'Request failed');
+  return data;
+}
+const post = (path, data) => request(path,{method:'POST',headers,body:JSON.stringify(data)});
+function markSelected() {
+  for (const card of byId('results').children) card.classList.toggle('active', card.dataset.url === selected?.url);
+}
+async function discovery(url) {
+  const rows = byId('discoveryRows');
+  rows.replaceChildren();
+  try {
+    const data = await request('/api/discovery?' + new URLSearchParams({url}));
+    if (selected?.url !== url) return;
+    for (const item of data.rows) {
+      const row = rows.insertRow();
+      for (const value of [item.query,item.impressions,item.clicks,item.position.toFixed(1),
+        (100*item.clicks/item.impressions).toFixed(1)+'%',new Date(item.last_seen).toLocaleString()]) {
+        row.insertCell().textContent = value;
+      }
+    }
+    if (!data.rows.length) {
+      const cell = rows.insertRow().insertCell();cell.colSpan=6;cell.textContent='No search activity recorded yet.';
+    }
+  } catch (error) {
+    if (selected?.url !== url) return;
+    const cell = rows.insertRow().insertCell();cell.colSpan=6;cell.textContent=error.message;
+  }
+}
+function edit(page, scroll = true) {
+  selected = page;
+  byId('editor').hidden = false;
+  byId('layout').classList.remove('editor-closed');
+  byId('pageUrl').value = page.url;
+  fields.forEach(key => { form.elements[key].value = page.overrides[key] ?? ''; });
+  form.elements.title.placeholder = page.original_title || '';
+  form.elements.description.placeholder = page.original_description || '';
+  byId('hide').textContent = page.overrides.hidden ? 'Show result' : 'Hide result';
+  byId('saveStatus').textContent = '';
+  markSelected();
+  if (scroll && matchMedia('(max-width: 810px)').matches) byId('editor').scrollIntoView({block:'start'});
+  discovery(page.url);
+}
+async function search(track = false, openFirst = false) {
+  const run = ++searchRun;
+  const query = byId('query').value.trim();
+  try {
+    const params = new URLSearchParams({q:query,domain:byId('domain').value,
+      hidden:byId('includeHidden').checked ? '1' : '0',sort:byId('sort').value});
+    const payload = !query ? await request('/api/recent-pages') :
+      track ? await post('/api/search', Object.fromEntries(params)) :
+      await request('/api/search?' + params);
+    if (run !== searchRun) return;
+    activeQuery = query;
+    byId('results').replaceChildren();
+    byId('status').textContent = payload.results.length + (query ? ' RESULTS FOR: ' + query : ' RECENT INDEXED PAGES');
+    payload.results.forEach(page => {
+      const row = document.createElement('article');
+      row.dataset.url = page.url;
+      const title = document.createElement('h2');
+      title.textContent = (page.title || page.url) + (page.overrides.hidden ? ' (hidden)' : '');
+      const address = document.createElement('a');
+      address.textContent = page.url;
+      const description = document.createElement('p');
+      description.textContent = page.description || '';
+      const actions = document.createElement('div');
+      actions.className = 'result-actions';
+      const button = document.createElement('button');
+      button.className = 'link-button';
+      button.textContent = 'Edit metadata';
+      button.onclick = () => edit(page);
+      actions.append(button);
+      if (/^https?:[/][/]/i.test(page.url)) {
+        const link = document.createElement('a');
+        link.href = page.url;link.target = '_blank';link.rel = 'noopener noreferrer';
+        link.textContent = 'Open webpage';
+        const recordClick = () => {
+          const url = page.url;
+          post('/api/click',{url,q:activeQuery}).then(() => {
+            if (selected?.url === url) discovery(url);
+          }).catch(console.error);
+        };
+        address.href = link.href;address.target = link.target;address.rel = link.rel;
+        link.onclick = recordClick;address.onclick = recordClick;
+        actions.append(link);
+      }
+      row.append(title,address,description,actions);
+      byId('results').append(row);
+    });
+    markSelected();
+    if (openFirst && payload.results.length) edit(payload.results[0], false);
+    else if (track && selected) discovery(selected.url);
+  } catch (error) {
+    if (run === searchRun) byId('status').textContent = error.message;
+  }
+}
+async function save(changes, message) {
+  if (!selected) return;
+  const url = selected.url;
+  try {
+    const {saved} = await post('/api/metadata',{url,changes});
+    if (selected?.url === url) {
+      edit({...selected,overrides:saved},false);
+      byId('saveStatus').textContent = message;
+    }
+    await search();
+  } catch (error) { byId('saveStatus').textContent = error.message; }
+}
+byId('search').onsubmit = event => { event.preventDefault(); search(true); };
+byId('sort').onchange = () => search();
+byId('includeHidden').onchange = () => search();
+form.onsubmit = event => {
+  event.preventDefault();
+  save(Object.fromEntries(fields.map(key => [key,form.elements[key].value.trim() || null])),'Changes saved.');
+};
+byId('hide').onclick = () => save({hidden:!selected.overrides.hidden},'Result visibility saved.');
+byId('restore').onclick = () => save({...Object.fromEntries(fields.map(key => [key,null])),hidden:false},'Original metadata restored.');
+byId('load').onclick = async () => {
+  const url = selected?.url;
+  try {
+    const {page} = await request('/api/page?' + new URLSearchParams({url}));
+    if (selected?.url === url) edit(page,false);
+  } catch (error) { byId('saveStatus').textContent = error.message; }
+};
+byId('reindex').onclick = async () => {
+  try {
+    const data = await post('/api/reindex',{url:selected.url});
+    byId('saveStatus').textContent = data.message;
+  } catch (error) { byId('saveStatus').textContent = error.message; }
+};
+byId('close').onclick = () => {
+  selected = undefined;
+  byId('editor').hidden = true;
+  byId('layout').classList.add('editor-closed');
+  markSelected();
+};
+search(false, true);
+</script></html>
