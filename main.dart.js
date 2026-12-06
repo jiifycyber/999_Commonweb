@@ -41409,7 +41409,7 @@ case 6:case 1:return A.O(q,r)
 case 2:return A.N(o.at(-1),r)}})
 return A.P($async$iX,r)},
 Wq(a){var s=B.ky[a],r=this.c
-if(a===1){window.location.assign("/999_Commonweb/search-intelligence/?mobile=1");return}
+if(a===1){window.commonwebSearchPane(true);return}
 r.toString
 A.yL(r).mD(A.a6b(new A.ak_(s),null,t.z))},
 tg(){var s,r=B.c.j_(this.f.a.a)
