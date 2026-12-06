@@ -31,6 +31,20 @@
 
   <title>commonweb</title>
   <link rel="manifest" href="manifest.json">
+<script id="commonweb-search-pane-hook">
+window.commonwebSearchPane = function (show) {
+  let pane = document.getElementById('commonweb-search-pane');
+  if (!pane && show) {
+    pane = document.createElement('iframe');
+    pane.id = 'commonweb-search-pane';
+    pane.title = 'Search Intelligence';
+    pane.src = '/search-intelligence?embedded=1';
+    pane.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:235px;width:calc(100% - 235px);height:100%;border:0;z-index:9999;background:#060e24';
+    document.body.appendChild(pane);
+  }
+  if (pane) pane.hidden = !show;
+};
+</script>
 </head>
 <body>
   <!--
@@ -41,6 +55,6 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
-  <script src="flutter_bootstrap.js" async></script>
+  <script src="flutter_bootstrap.js?cw-mobile=2" async></script>
 </body>
 </html>
